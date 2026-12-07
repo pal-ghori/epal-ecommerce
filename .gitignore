@@ -28,3 +28,8 @@ Thumbs.db
 
 # Node.js dependencies
 node_modules/
+
+# Local database backup
+epal_backup.json
+
+epal_neon_import.json

@@ -8,9 +8,9 @@ from .models import CustomerProfile, UserActivity
 
 # Automatically create a customer profile when a user registers
 @receiver(post_save, sender=settings.AUTH_USER_MODEL)
-def create_customer_profile(sender, instance, created, **kwargs):
+def create_customer_profile(sender, instance, created, raw=False, **kwargs):
 
-    if created:
+    if created and not raw:
         CustomerProfile.objects.get_or_create(user=instance)
 
         UserActivity.objects.create(
