@@ -1,0 +1,63 @@
+{% load static %}
+
+<footer class="bg-epal-dark text-white pt-14 pb-6 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto text-center">
+    <h2 class="text-4xl font-bold tracking-wide mb-3">epal</h2>
+
+    <p class="text-epal-beige text-sm md:text-base mb-8">
+      Handmade Happiness, One Stitch at a Time.
+    </p>
+
+    <!-- FOOTER LINKS -->
+    <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 mb-10">
+      <a
+        href="{% url 'home' %}"
+        class="text-sm text-gray-200 hover:text-epal-beige transition"
+      >
+        Home
+      </a>
+
+      <a
+        href="{% url 'shop' %}"
+        class="text-sm text-gray-200 hover:text-epal-beige transition"
+      >
+        Shop
+      </a>
+
+      <a
+        href="{% url 'about' %}"
+        class="text-sm text-gray-200 hover:text-epal-beige transition"
+      >
+        About Us
+      </a>
+
+      <a
+        href="{% url 'contact' %}"
+        class="text-sm text-gray-200 hover:text-epal-beige transition"
+      >
+        Contact Us
+      </a>
+
+      <a
+        href="{% url 'login' %}"
+        class="text-sm text-gray-200 hover:text-epal-beige transition"
+      >
+        Login
+      </a>
+
+      <a
+        href="{% url 'register' %}"
+        class="text-sm text-gray-200 hover:text-epal-beige transition"
+      >
+        Register
+      </a>
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="border-t border-white/20 pt-6">
+      <p class="text-xs md:text-sm text-gray-300">
+        © 2025 epal. All Rights Reserved.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,229 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Account | epal</title>
+    <link rel="icon" type="image/png" href="{% static 'home/images/epal-logo.png' %}">
+    <link rel="stylesheet" href="{% static 'home/css/tailwind.css' %}" />
+  </head>
+
+  <body class="bg-epal-cream text-epal-dark">
+    {% include 'home/components/navbar.html' %}
+
+    <section class="py-12 px-5 md:px-10 min-h-[70vh]">
+      <div class="max-w-6xl mx-auto">
+        <!-- PAGE HEADING -->
+        <div class="mb-10">
+          <p
+            class="text-sm text-epal-brown font-semibold uppercase tracking-widest mb-2"
+          >
+            Welcome to epal
+          </p>
+
+          <h1 class="text-3xl md:text-4xl font-bold">My Account</h1>
+
+          <p class="text-gray-500 mt-2">
+            Manage your profile and shopping experience.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- LEFT SIDEBAR -->
+          <div class="lg:col-span-1">
+            <div class="bg-white rounded-2xl p-7 shadow-sm">
+              <div class="text-center pb-6 border-b border-epal-beige">
+                <!-- PROFILE AVATAR -->
+                <div class="flex justify-center mb-4">
+                  {% if user.customer_profile.profile_image %}
+                  <img
+                    src="{{ user.customer_profile.profile_image.url }}"
+                    alt="Profile Picture"
+                    class="w-20 h-20 rounded-full object-cover border-4 border-epal-beige"
+                  />
+                  {% else %}
+                  <div
+                    class="w-20 h-20 rounded-full bg-epal-beige flex items-center justify-center"
+                  >
+                    <span class="text-3xl font-bold text-epal-brown">
+                      {{ user.username|first|upper }}
+                    </span>
+                  </div>
+                  {% endif %}
+                </div>
+
+                <h2 class="text-xl font-bold">{{ user.username }}</h2>
+
+                <p class="text-sm text-gray-500 mt-1">epal Customer</p>
+              </div>
+
+              <nav class="pt-5 space-y-2">
+                <a
+                  href="#profile"
+                  class="block p-3 rounded-xl bg-epal-cream text-epal-brown font-semibold"
+                >
+                  👤 &nbsp; Profile Details
+                </a>
+
+                <a
+                  href="{% url 'my_orders' %}"
+                  class="block p-3 rounded-xl hover:bg-epal-cream transition"
+                >
+                  📦 &nbsp; My Orders
+                </a>
+
+                <a
+                  href="{% url 'my_addresses' %}"
+                  class="block p-3 rounded-xl hover:bg-epal-cream transition"
+                >
+                  📍 &nbsp; My Addresses
+                </a>
+
+                <a
+                  href="#settings"
+                  class="block p-3 rounded-xl hover:bg-epal-cream transition"
+                >
+                  ⚙️ &nbsp; Account Settings
+                </a>
+              </nav>
+
+              <div class="border-t border-epal-beige mt-5 pt-5">
+                <form method="POST" action="{% url 'logout' %}">
+                  {% csrf_token %}
+
+                  <button
+                    type="submit"
+                    class="w-full text-left p-3 rounded-xl text-red-600 hover:bg-red-50 transition font-semibold"
+                  >
+                    Logout
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT CONTENT -->
+          <div class="lg:col-span-2 space-y-8">
+            <!-- PROFILE DETAILS -->
+            <div id="profile" class="bg-white rounded-2xl p-7 md:p-9 shadow-sm">
+              <div
+                class="mb-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+              >
+                <div>
+                  <h2 class="text-2xl font-bold">Profile Details</h2>
+
+                  <p class="text-gray-500 text-sm mt-1">
+                    Your personal account information.
+                  </p>
+                </div>
+
+                <a
+                  href="{% url 'update_profile' %}"
+                  class="inline-block text-center bg-epal-brown text-white px-5 py-2.5 rounded-xl hover:bg-epal-dark transition"
+                >
+                  Edit Profile
+                </a>
+              </div>
+
+              <div class="space-y-6">
+                <div class="border-b border-epal-beige pb-4">
+                  <p class="text-sm text-gray-500 mb-2">Username</p>
+
+                  <p class="font-semibold">{{ user.username }}</p>
+                </div>
+
+                <div class="border-b border-epal-beige pb-4">
+                  <p class="text-sm text-gray-500 mb-2">Email Address</p>
+
+                  <p class="font-semibold">
+                    {{ user.email|default:"Not provided" }}
+                  </p>
+                </div>
+                <div class="border-b border-epal-beige pb-4">
+                  <p class="text-sm text-gray-500 mb-2">Phone Number</p>
+
+                  <p class="font-semibold">
+                    {{ user.customer_profile.phone|default:"Not provided" }}
+                  </p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500 mb-2">Account Type</p>
+
+                  <p class="font-semibold">epal Customer</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- MY ORDERS -->
+            <div id="orders" class="bg-white rounded-2xl p-7 md:p-9 shadow-sm">
+              <h2 class="text-2xl font-bold mb-2">My Orders</h2>
+
+              <p class="text-gray-500 text-sm mb-6">
+                Keep track of your epal purchases.
+              </p>
+
+              <div class="bg-epal-cream rounded-xl p-6 text-center">
+                <div class="text-4xl mb-3">📦</div>
+
+                <h3 class="font-semibold text-lg">Order History Coming Soon</h3>
+
+                <p class="text-gray-500 text-sm mt-2">
+                  Your order history will appear here once online ordering is
+                  available.
+                </p>
+              </div>
+            </div>
+
+            <!-- MY ADDRESSES -->
+            <div
+              id="addresses"
+              class="bg-white rounded-2xl p-7 md:p-9 shadow-sm"
+            >
+              <h2 class="text-2xl font-bold mb-2">My Addresses</h2>
+
+              <p class="text-gray-500 text-sm mb-6">
+                Manage your delivery addresses.
+              </p>
+
+              <div class="bg-epal-cream rounded-xl p-6 text-center">
+                <div class="text-4xl mb-3">📍</div>
+
+                <h3 class="font-semibold text-lg">Address Book Coming Soon</h3>
+
+                <p class="text-gray-500 text-sm mt-2">
+                  You will be able to save and manage your delivery addresses
+                  here.
+                </p>
+              </div>
+            </div>
+
+            <!-- ACCOUNT SETTINGS -->
+            <div
+              id="settings"
+              class="bg-white rounded-2xl p-7 md:p-9 shadow-sm"
+            >
+              <h2 class="text-2xl font-bold mb-2">Account Settings</h2>
+
+              <p class="text-gray-500 text-sm mb-6">
+                Account management options.
+              </p>
+
+              <div class="bg-epal-cream rounded-xl p-6">
+                <h3 class="font-semibold">Profile Management</h3>
+
+                <p class="text-gray-500 text-sm mt-2">
+                  Manage your personal information using the Edit Profile
+                  option.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% include 'home/components/footer.html' %}
+  </body>
+</html>

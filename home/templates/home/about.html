@@ -1,0 +1,153 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>About Us | epal</title>
+    <link rel="icon" type="image/png" href="{% static 'home/images/epal-logo.png' %}">
+
+    <link rel="stylesheet" href="{% static 'home/css/tailwind.css' %}" />
+  </head>
+
+  <body class="bg-epal-cream text-epal-dark">
+    {% include 'home/components/navbar.html' %}
+
+    <!-- PAGE HERO -->
+    <section class="bg-epal-beige py-24 px-6 text-center">
+      <div class="max-w-3xl mx-auto">
+        <p class="text-epal-brown font-semibold uppercase tracking-widest mb-4">
+          Get to Know Us
+        </p>
+
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">Our Story</h1>
+
+        <p class="text-lg md:text-xl text-epal-dark leading-8">
+          Handmade Happiness, One Stitch at a Time.
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT INTRODUCTION -->
+    <section class="py-20 px-6 md:px-12">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <p
+            class="text-epal-brown font-semibold uppercase tracking-widest mb-3"
+          >
+            Welcome to epal
+          </p>
+
+          <h2 class="text-3xl md:text-4xl font-bold mb-6">
+            A Little Love in Every Stitch
+          </h2>
+
+          <p class="text-gray-600 leading-8 mb-5">
+            epal is a handmade crochet brand created with a love for creativity,
+            craftsmanship and beautiful little things.
+          </p>
+
+          <p class="text-gray-600 leading-8">
+            We believe handmade products carry something special. Every stitch
+            represents patience, care and creativity. Our goal is to bring
+            warmth and happiness into everyday life through thoughtfully made
+            crochet creations.
+          </p>
+        </div>
+
+        <div class="bg-epal-beige rounded-3xl p-6 md:p-10 text-center">
+          <div class="text-8xl mb-6">🧶</div>
+          <h3 class="text-2xl font-bold text-epal-dark mb-4">
+            Made With Grace
+          </h3>
+          <p class="text-epal-brown leading-7">
+            Every creation is a celebration of handmade beauty, creativity and
+            thoughtful details.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    {% include 'home/components/sections/why_choose_us.html' %}
+
+    <!-- OUR MISSION -->
+    <section class="bg-white py-20 px-6 md:px-12">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-epal-brown font-semibold uppercase tracking-widest mb-3">
+          What We Believe
+        </p>
+
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Our Mission</h2>
+
+        <p class="text-gray-600 text-lg leading-8">
+          Our mission is to make handmade crochet products that bring joy, charm
+          and a personal touch to people's lives. We want every epal creation to
+          feel thoughtful, special and memorable.
+        </p>
+      </div>
+    </section>
+
+    <!-- OUR VALUES -->
+    <section class="bg-epal-cream py-20 px-6 md:px-12">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            What Makes Us Special?
+          </h2>
+
+          <p class="text-epal-brown">
+            The little things that make epal meaningful.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-white p-8 rounded-2xl text-center shadow-sm">
+            <div class="text-4xl mb-4">🧵</div>
+            <h3 class="text-xl font-semibold mb-3">Handmade Craftsmanship</h3>
+            <p class="text-gray-600 leading-7">
+              Every piece is made with care, patience and attention to detail.
+            </p>
+          </div>
+
+          <div class="bg-white p-8 rounded-2xl text-center shadow-sm">
+            <div class="text-4xl mb-4">🌷</div>
+            <h3 class="text-xl font-semibold mb-3">Creative Designs</h3>
+            <p class="text-gray-600 leading-7">
+              We love creating charming designs that express individuality.
+            </p>
+          </div>
+
+          <div class="bg-white p-8 rounded-2xl text-center shadow-sm">
+            <div class="text-4xl mb-4">💝</div>
+            <h3 class="text-xl font-semibold mb-3">Made to Share Happiness</h3>
+            <p class="text-gray-600 leading-7">
+              Our creations are made to make everyday moments a little more
+              special.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="bg-epal-beige py-16 px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-5">
+        Discover the World of epal
+      </h2>
+
+      <p class="text-epal-brown mb-8">Find something handmade with love.</p>
+
+      <a
+        href="{% url 'shop' %}"
+        class="inline-block bg-epal-brown text-white px-8 py-3 rounded-full font-semibold hover:bg-epal-dark transition"
+      >
+        Explore Our Shop
+      </a>
+    </section>
+
+    {% include 'home/components/footer.html' %}
+  </body>
+</html>

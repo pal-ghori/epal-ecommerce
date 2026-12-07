@@ -1,0 +1,471 @@
+{% load static %}
+
+<nav
+  class="sticky top-0 z-50 w-full bg-epal-cream/95 backdrop-blur-md border-b border-epal-beige shadow-sm"
+>
+  <div class="max-w-7xl mx-auto px-6 py-4">
+    <!-- TOP NAVBAR -->
+    <div class="flex items-center justify-between">
+      <!-- LOGO -->
+      <a href="{% url 'home' %}" class="shrink-0">
+        <img
+          src="{% static 'home/images/epal-logo.png' %}"
+          alt="epal Handmade Logo"
+          class="h-16 w-16 object-contain mix-blend-multiply"
+        />
+      </a>
+
+      <!-- DESKTOP NAVIGATION -->
+      <ul class="hidden lg:flex items-center gap-6">
+        <li>
+          <a
+            href="{% url 'home' %}"
+            class="text-epal-dark hover:text-epal-brown font-medium transition"
+            >Home</a
+          >
+        </li>
+
+        <li>
+          <a
+            href="{% url 'shop' %}"
+            class="text-epal-dark hover:text-epal-brown font-medium transition"
+            >Shop</a
+          >
+        </li>
+
+        <li>
+          <a
+            href="{% url 'home' %}#categories"
+            class="text-epal-dark hover:text-epal-brown font-medium transition"
+            >Categories</a
+          >
+        </li>
+
+        <li>
+          <a
+            href="{% url 'home' %}#trending"
+            class="text-epal-dark hover:text-epal-brown font-medium transition"
+            >Trending</a
+          >
+        </li>
+
+        <li>
+          <a
+            href="{% url 'about' %}"
+            class="text-epal-dark hover:text-epal-brown font-medium transition"
+            >About Us</a
+          >
+        </li>
+
+        <li>
+          <a
+            href="{% url 'contact' %}"
+            class="text-epal-dark hover:text-epal-brown font-medium transition"
+            >Contact Us</a
+          >
+        </li>
+      </ul>
+
+      <!-- DESKTOP AUTHENTICATION -->
+      <div class="hidden lg:flex items-center gap-4">
+        {% if user.is_authenticated %}
+
+        <a
+          href="{% url 'account' %}"
+          title="My Account"
+          aria-label="My Account"
+          class="text-epal-brown hover:text-epal-dark transition"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-7 h-7"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+          </svg>
+        </a>
+
+        <a
+          href="{% url 'my_wishlist' %}"
+          title="My Wishlist"
+          aria-label="My Wishlist"
+          class="relative inline-flex items-center justify-center w-10 h-10 text-epal-brown hover:text-epal-dark transition"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-7 h-7"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"
+            />
+          </svg>
+        </a>
+
+        <a
+          href="{% url 'my_notifications' %}"
+          title="Notifications"
+          class="flex items-center text-[#4b3428] hover:text-[#79543d] transition"
+        >
+          <span class="relative inline-block">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-7 h-7 block"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 0 0-4.5-5.8V5a1.5 1.5 0 0 0-3 0v.2A6 6 0 0 0 6 11v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0a3 3 0 0 1-6 0"
+              />
+            </svg>
+
+            {% if unread_notifications_count > 0 %}
+            <span
+              style="
+                position: absolute;
+                top: -7px;
+                right: -9px;
+                z-index: 50;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: #dc2626;
+                color: white;
+                font-size: 12px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              {{ unread_notifications_count }}
+            </span>
+            {% endif %}
+          </span>
+        </a>
+
+        <a
+          href="{% url 'my_orders' %}"
+          title="My Orders"
+          aria-label="My Orders"
+          class="text-epal-brown hover:text-epal-dark transition"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-7 h-7"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 7h12l1 14H5L6 7Z" />
+            <path d="M9 7a3 3 0 0 1 6 0" />
+            <path d="M9 12h6" />
+          </svg>
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button
+            type="submit"
+            class="bg-epal-brown text-white px-5 py-2.5 rounded-full font-semibold hover:bg-epal-dark transition"
+          >
+            Logout
+          </button>
+        </form>
+
+        {% else %}
+
+        <a
+          href="{% url 'login' %}"
+          class="bg-epal-brown text-white px-5 py-2.5 rounded-full font-semibold hover:bg-epal-dark transition"
+        >
+          Login
+        </a>
+
+        <a
+          href="{% url 'register' %}"
+          class="bg-epal-brown text-white px-5 py-2.5 rounded-full font-semibold hover:bg-epal-dark transition"
+        >
+          Register
+        </a>
+
+        {% endif %}
+      </div>
+
+      <!-- MOBILE HAMBURGER BUTTON -->
+      <button
+        id="mobile-menu-button"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="lg:hidden text-epal-dark p-2"
+      >
+        <svg
+          id="menu-open-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-7 h-7"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+        </svg>
+
+        <svg
+          id="menu-close-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-7 h-7 hidden"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div
+      id="mobile-menu"
+      class="hidden lg:hidden pt-5 pb-3 border-t border-epal-beige mt-4"
+    >
+      <ul class="flex flex-col gap-4">
+        <li>
+          <a
+            href="{% url 'home' %}"
+            class="block text-epal-dark hover:text-epal-brown font-medium"
+            >Home</a
+          >
+        </li>
+
+        <li>
+          <a
+            href="{% url 'shop' %}"
+            class="block text-epal-dark hover:text-epal-brown font-medium"
+            >Shop</a
+          >
+        </li>
+
+        <li>
+          <a
+            href="{% url 'home' %}#categories"
+            class="block text-epal-dark hover:text-epal-brown font-medium"
+            >Categories</a
+          >
+        </li>
+
+        <li>
+          <a
+            href="{% url 'home' %}#trending"
+            class="block text-epal-dark hover:text-epal-brown font-medium"
+            >Trending</a
+          >
+        </li>
+
+        <li>
+          <a
+            href="{% url 'about' %}"
+            class="block text-epal-dark hover:text-epal-brown font-medium"
+            >About Us</a
+          >
+        </li>
+
+        <li>
+          <a
+            href="{% url 'contact' %}"
+            class="block text-epal-dark hover:text-epal-brown font-medium"
+            >Contact Us</a
+          >
+        </li>
+      </ul>
+
+      <div
+        class="flex flex-wrap items-center gap-4 mt-6 pt-5 border-t border-epal-beige"
+      >
+        {% if user.is_authenticated %}
+
+        <a
+          href="{% url 'account' %}"
+          title="My Account"
+          aria-label="My Account"
+          class="flex items-center gap-3 text-epal-brown hover:text-epal-dark transition"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+          </svg>
+          <span>My Account</span>
+        </a>
+
+        <!-- MY WISHLIST -->
+        <a
+          href="{% url 'my_wishlist' %}"
+          title="My Wishlist"
+          aria-label="My Wishlist"
+          class="flex items-center gap-3 text-epal-brown hover:text-red-500 transition"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"
+            />
+          </svg>
+
+          <span>My Wishlist</span>
+        </a>
+
+        <!-- MY NOTIFICATIONS -->
+        <a
+          href="{% url 'my_notifications' %}"
+          title="My Notifications"
+          aria-label="My Notifications"
+          class="flex items-center gap-3 text-epal-brown hover:text-[#79543d] transition"
+        >
+          <span class="relative inline-block">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="23"
+              height="23"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+              <path d="M10 21h4" />
+            </svg>
+
+            {% if unread_notifications_count > 0 %}
+            <span
+              style="
+                position: absolute;
+                top: -7px;
+                right: -9px;
+                z-index: 50;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: #dc2626;
+                color: white;
+                font-size: 12px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              {{ unread_notifications_count }}
+            </span>
+            {% endif %} 
+          </span>
+
+          <span>My Notifications</span>
+        </a>
+
+        <a
+          href="{% url 'my_orders' %}"
+          title="My Orders"
+          aria-label="My Orders"
+          class="flex items-center gap-3 text-epal-brown hover:text-epal-dark transition"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 7h12l1 14H5L6 7Z" />
+            <path d="M9 7a3 3 0 0 1 6 0" />
+            <path d="M9 12h6" />
+          </svg>
+          <span>My Orders</span>
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button
+            type="submit"
+            class="text-epal-dark font-semibold hover:text-epal-brown"
+          >
+            Logout
+          </button>
+        </form>
+
+        {% else %}
+
+        <a
+          href="{% url 'login' %}"
+          class="text-epal-dark font-semibold hover:text-epal-brown"
+        >
+          Login
+        </a>
+
+        <a
+          href="{% url 'register' %}"
+          class="bg-epal-brown text-white px-5 py-2.5 rounded-full font-semibold hover:bg-epal-dark transition"
+        >
+          Register
+        </a>
+
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script src="{% static 'home/js/navbar.js' %}"></script>

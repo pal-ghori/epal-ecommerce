@@ -1,0 +1,47 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>epal</title>
+    <link rel="icon" type="image/png" href="{% static 'home/images/epal-logo.png' %}">
+
+    <link rel="stylesheet" href="{% static 'home/css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'home/css/tailwind.css' %}" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+
+    {% include 'home/components/navbar.html' %}
+
+    <!-- HERO SLIDER -->
+
+    {% include 'home/components/sections/hero.html' %}
+
+    <!-- SHOP BY CATEGORY -->
+
+    {% include 'home/components/sections/categories.html' %}
+
+    <!-- TRENDING PRODUCTS -->
+
+    {% include 'home/components/sections/trending.html' %}
+
+    <!-- UPCOMING PRODUCTS -->
+
+    {% include 'home/components/sections/upcoming.html' %}
+
+    <!-- WHY CHOOSE US -->
+
+    {% include 'home/components/sections/why_choose_us.html' %}
+
+    <!-- FOOTER -->
+
+    {% include 'home/components/footer.html' %}
+
+    <script src="{% static 'home/js/script.js' %}"></script>
+  </body>
+</html>

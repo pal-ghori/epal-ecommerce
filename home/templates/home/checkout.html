@@ -1,0 +1,307 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Checkout | epal</title>
+    <link rel="icon" type="image/png" href="{% static 'home/images/epal-logo.png' %}">
+
+    <link rel="stylesheet" href="{% static 'home/css/tailwind.css' %}" />
+
+    <style>
+      /* Checkout form fields */
+      .checkout-field input,
+      .checkout-field textarea {
+        width: 100%;
+        border: 1px solid #eadbc8;
+        border-radius: 12px;
+        padding: 12px 15px;
+        background-color: #fff;
+        color: #4b3428;
+        outline: none;
+        transition: all 0.25s ease;
+      }
+
+      /* Hover effect */
+      .checkout-field input:hover,
+      .checkout-field textarea:hover {
+        border-color: #79543d;
+      }
+
+      /* Focus effect */
+      .checkout-field input:focus,
+      .checkout-field textarea:focus {
+        border-color: #79543d;
+        box-shadow: 0 0 0 3px rgba(121, 84, 61, 0.12);
+      }
+
+      .checkout-field input::placeholder,
+      .checkout-field textarea::placeholder {
+        color: #a69a90;
+      }
+
+      .checkout-field .errorlist {
+        color: #dc2626;
+        font-size: 12px;
+        margin-top: 5px;
+      }
+    </style>
+  </head>
+
+  <body class="bg-epal-cream text-epal-dark">
+    {% include 'home/components/navbar.html' %}
+
+    <main class="min-h-screen px-5 md:px-10 py-12 md:py-16">
+      <div class="max-w-7xl mx-auto">
+        <!-- PAGE HEADING -->
+        <div class="mb-10">
+          <p class="text-sm uppercase tracking-[3px] text-epal-brown mb-3">
+            Almost yours
+          </p>
+
+          <h1 class="text-3xl md:text-4xl font-semibold">Checkout</h1>
+
+          <p class="text-gray-500 mt-3">
+            Complete your delivery details to continue.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
+          
+<!-- DELIVERY ADDRESS -->
+<section class="lg:col-span-2 bg-white rounded-2xl p-6 md:p-9 shadow-sm">
+  <div class="mb-8">
+    <h2 class="text-xl font-semibold">Delivery Information</h2>
+    <p class="text-sm text-gray-500 mt-2">
+      Choose where you want your order delivered.
+    </p>
+  </div>
+
+  <form method="POST" class="space-y-6" id="checkout-form">
+    {% csrf_token %}
+
+    <!-- SAVED ADDRESSES -->
+    {% if addresses %}
+      <div>
+        <h3 class="font-semibold mb-4">Your Saved Addresses</h3>
+
+        <div class="space-y-4">
+          {% for address in addresses %}
+            <label class="block cursor-pointer">
+              <div class="flex gap-3 p-4 border border-epal-beige rounded-xl hover:bg-epal-cream transition">
+                <input
+                  type="radio"
+                  name="selected_address_id"
+                  value="{{ address.id }}"
+                  class="mt-1 accent-epal-brown"
+                  {% if selected_address_id == address.id|stringformat:"s" %}checked{% endif %}
+                />
+
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-semibold">{{ address.full_name }}</span>
+
+                    {% if address.is_default %}
+                      <span class="text-xs px-3 py-1 rounded-full bg-green-50 text-green-700">
+                        Default
+                      </span>
+                    {% endif %}
+                  </div>
+
+                  <p class="text-sm text-gray-600 mt-2">
+                    {{ address.phone }}
+                  </p>
+
+                  <p class="text-sm text-gray-600 mt-1">
+                    {{ address.address_line }},
+                    {{ address.city }},
+                    {{ address.state }} - {{ address.pincode }}
+                  </p>
+                </div>
+              </div>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- ADD NEW ADDRESS OPTION -->
+    <div>
+      <label class="flex items-center gap-3 p-4 border border-epal-beige rounded-xl cursor-pointer hover:bg-epal-cream transition">
+        <input
+          type="radio"
+          name="selected_address_id"
+          value="new"
+          id="new-address-radio"
+          class="accent-epal-brown"
+          {% if selected_address_id == 'new' %}checked{% endif %}
+        />
+
+        <span class="font-medium text-epal-brown">
+          + Add a New Address
+        </span>
+      </label>
+    </div>
+
+    <!-- NEW ADDRESS FORM -->
+    <div id="new-address-fields" class="space-y-5">
+      <h3 class="font-semibold text-lg">New Delivery Address</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="checkout-field">
+          <label class="block text-sm font-medium mb-2">Full Name</label>
+          {{ form.full_name }}
+          {{ form.full_name.errors }}
+        </div>
+
+        <div class="checkout-field">
+          <label class="block text-sm font-medium mb-2">Phone Number</label>
+          {{ form.phone }}
+          {{ form.phone.errors }}
+        </div>
+      </div>
+
+      <div class="checkout-field">
+        <label class="block text-sm font-medium mb-2">Complete Address</label>
+        {{ form.address_line }}
+        {{ form.address_line.errors }}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="checkout-field">
+          <label class="block text-sm font-medium mb-2">City</label>
+          {{ form.city }}
+          {{ form.city.errors }}
+        </div>
+
+        <div class="checkout-field">
+          <label class="block text-sm font-medium mb-2">State</label>
+          {{ form.state }}
+          {{ form.state.errors }}
+        </div>
+
+        <div class="checkout-field">
+          <label class="block text-sm font-medium mb-2">PIN Code</label>
+          {{ form.pincode }}
+          {{ form.pincode.errors }}
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="w-full md:w-auto h-12 rounded-full bg-epal-brown px-8 py-3 font-semibold text-white transition hover:bg-epal-dark"
+    >
+      Place Order
+    </button>
+  </form>
+</section>
+
+          <!-- ORDER SUMMARY -->
+          <aside class="bg-white rounded-2xl p-6 md:p-8 shadow-sm h-fit">
+            <h2 class="text-xl font-semibold mb-6">Your Order</h2>
+
+            <div class="space-y-5">
+              {% for item in cart_products %}
+
+              <div class="flex gap-4 items-center">
+                {% if item.product.image %}
+                <img
+                  src="{{ item.product.image.url }}"
+                  alt="{{ item.product.name }}"
+                  class="w-20 h-20 rounded-xl object-cover bg-epal-cream"
+                />
+                {% endif %}
+
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-medium text-sm">{{ item.product.name }}</h3>
+
+                  <p class="text-xs text-gray-500 mt-1">
+                    Quantity: {{ item.quantity }}
+                  </p>
+
+                  <p class="text-sm font-semibold mt-2">
+                    ₹{{ item.subtotal|floatformat:2 }}
+                  </p>
+                </div>
+              </div>
+
+              {% empty %}
+
+              <p class="text-sm text-gray-500">Your cart is empty.</p>
+
+              {% endfor %}
+            </div>
+
+            <div class="border-t border-epal-beige my-6"></div>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex justify-between">
+                <span class="text-gray-500">Subtotal</span>
+                <span>₹{{ total_amount|floatformat:2 }}</span>
+              </div>
+
+              <div class="flex justify-between">
+                <span class="text-gray-500">Shipping</span>
+                <span class="text-green-700">Free</span>
+              </div>
+            </div>
+
+            <div class="border-t border-epal-beige my-6"></div>
+
+            <div class="flex justify-between items-center">
+              <span class="font-semibold text-lg"> Total </span>
+
+              <span class="font-bold text-xl text-epal-brown">
+                ₹{{ total_amount|floatformat:2 }}
+              </span>
+            </div>
+
+            <p class="text-xs text-gray-400 mt-5">
+              Shipping charges are currently set to free.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    {% include 'home/components/footer.html' %}
+    <script>
+  const addressRadios = document.querySelectorAll(
+    'input[name="selected_address_id"]'
+  );
+
+  const newAddressFields = document.getElementById(
+    'new-address-fields'
+  );
+
+  const newAddressInputs = newAddressFields.querySelectorAll(
+    'input, textarea, select'
+  );
+
+  function toggleAddressForm() {
+    const newAddressSelected = document.getElementById(
+      'new-address-radio'
+    ).checked;
+
+    newAddressFields.classList.toggle(
+      'hidden',
+      !newAddressSelected
+    );
+
+    newAddressInputs.forEach(input => {
+      input.disabled = !newAddressSelected;
+    });
+  }
+
+  addressRadios.forEach(radio => {
+    radio.addEventListener('change', toggleAddressForm);
+  });
+
+  toggleAddressForm();
+</script>
+  </body>
+</html>

@@ -1,0 +1,386 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{{ product.name }} | epal</title>
+    <link rel="icon" type="image/png" href="{% static 'home/images/epal-logo.png' %}">
+
+    <link rel="stylesheet" href="{% static 'home/css/tailwind.css' %}" />
+  </head>
+
+  <body class="bg-epal-cream min-h-screen flex flex-col">
+    <!-- NAVBAR -->
+    <div class="px-3 pt-3 md:px-5 md:pt-5">
+      {% include 'home/components/navbar.html' %}
+    </div>
+    <main class="flex-grow pt-5 md:pt-8">
+      <!-- BREADCRUMB -->
+      <section class="max-w-7xl mx-auto px-5 md:px-8 pt-8 pb-5">
+        <a
+          href="{% url 'shop' %}"
+          class="inline-flex items-center gap-2 text-sm text-epal-brown hover:text-epal-dark transition"
+        >
+          <span>←</span>
+          <span>Back to Shop</span>
+        </a>
+      </section>
+
+      <!-- PRODUCT DETAILS -->
+      <section
+        class="max-w-7xl mx-auto px-5 md:px-8 pt-5 pb-20 md:pt-8 md:pb-28"
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center"
+        >
+          <!-- PRODUCT IMAGE -->
+          <div class="bg-white rounded-3xl p-4 md:p-6 border border-epal-beige">
+            <div
+              class="max-w-[320px] mx-auto bg-epal-cream rounded-2xl overflow-hidden aspect-square flex items-center justify-center"
+            >
+              {% if product.image %}
+              <img
+                src="{{ product.image.url }}"
+                alt="{{ product.name }}"
+                class="w-full h-full object-contain p-5"
+              />
+              {% else %}
+              <p class="text-gray-400 text-sm">No product image available</p>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- PRODUCT INFORMATION -->
+          <div class="py-4 lg:py-8">
+            <p
+              class="text-xs md:text-sm uppercase tracking-[0.25em] text-epal-brown font-semibold mb-5"
+            >
+              epal Handmade Collection
+            </p>
+
+            <h1
+              class="text-3xl md:text-4xl lg:text-5xl font-bold text-epal-dark leading-tight mb-5"
+            >
+              {{ product.name }}
+            </h1>
+
+            {% if product.category %}
+            <p class="text-sm text-gray-500 mb-6">
+              Category:
+              <span class="text-epal-brown font-medium">
+                {{ product.category.name }}
+              </span>
+            </p>
+            {% endif %}
+
+            <div class="mb-8">
+              <p class="text-sm text-gray-500 mb-1">Price</p>
+
+              <p class="text-3xl font-bold text-epal-brown">
+                ₹{{ product.price }}
+              </p>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="border-t border-epal-beige pt-7 mb-8">
+              <h2 class="text-lg font-semibold text-epal-dark mb-3">
+                Product Description
+              </h2>
+
+              <p class="text-gray-600 leading-8 text-sm md:text-base">
+                {% if product.description %}
+    {{ product.description }}
+{% else %}
+    A beautiful handmade creation, crafted with grace and care.
+{% endif %}
+              </p>
+            </div>
+
+            <!-- ADD TO CART -->
+            {% if product.is_available %}
+
+            <form method="POST" action="{% url 'add_to_cart' product.id %}">
+              {% csrf_token %}
+
+              <button
+                type="submit"
+                class="w-full bg-epal-brown text-white py-4 px-6 rounded-xl font-semibold tracking-wide hover:bg-epal-dark transition duration-300 shadow-sm"
+              >
+                Add to Cart
+              </button>
+            </form>
+
+            <!-- ADD TO WISHLIST -->
+<form method="POST"
+      action="{% url 'add_to_wishlist' product.id %}"
+      class="mt-3">
+
+    {% csrf_token %}
+
+    <button
+        type="submit"
+        class="w-full border border-epal-brown text-epal-brown py-6 rounded-xl font-medium hover:bg-epal-brown hover:text-white transition"
+    >
+        {% if product.is_wishlisted %}
+    <span class="text-red-500 text-xl">♥</span>
+    Added to Wishlist
+{% else %}
+    <span class="text-xl">♡</span>
+    Add to Wishlist
+{% endif %}
+    </button>
+
+</form>
+
+            <p class="text-xs text-gray-400 text-center mt-4">
+              Handmade with grace and care, just for you.
+            </p>
+
+            {% else %}
+
+            <button
+              disabled
+              class="w-full bg-gray-300 text-gray-600 py-4 px-6 rounded-xl font-semibold cursor-not-allowed"
+            >
+              Currently Unavailable
+            </button>
+
+            {% endif %}
+
+            <!-- EXTRA INFORMATION -->
+            <div class="grid grid-cols-2 gap-4 mt-10">
+              <div class="bg-white rounded-xl p-4 border border-epal-beige">
+                <p class="text-sm font-semibold text-epal-dark mb-1">
+                  Handmade
+                </p>
+                <p class="text-xs text-gray-500">Carefully crafted with love</p>
+              </div>
+
+              <div class="bg-white rounded-xl p-4 border border-epal-beige">
+                <p class="text-sm font-semibold text-epal-dark mb-1">
+                  Unique Design
+                </p>
+                <p class="text-xs text-gray-500">
+                  Made with attention to detail
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT REVIEWS -->
+      <section class="max-w-7xl mx-auto px-5 md:px-8 pb-20 md:pb-28">
+        <div class="border-t border-epal-beige pt-12">
+          <!-- SECTION HEADING -->
+          <div class="mb-10">
+            <p
+              class="text-xs uppercase tracking-[0.25em] text-epal-brown font-semibold mb-3"
+            >
+              CUSTOMER FEEDBACK
+            </p>
+
+            <h2 class="text-3xl md:text-4xl font-bold text-epal-dark">
+              Reviews & Ratings
+            </h2>
+
+            <p class="text-sm text-gray-500 mt-3">
+              See what customers think about this handmade creation.
+            </p>
+          </div>
+
+          <!-- RATING SUMMARY -->
+          <div
+            class="bg-white rounded-2xl border border-epal-beige p-6 md:p-8 mb-10"
+          >
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div>
+                <p class="text-5xl font-bold text-epal-dark">
+                  {% if average_rating %} {{ average_rating|floatformat:1 }} 
+                  {% else %} 0.0 {% endif %}
+                </p>
+
+                <div class="flex text-xl mt-2">
+  {% for star in "12345" %}
+    {% if average_rating and forloop.counter <= average_rating %}
+      <span class="text-yellow-500">★</span>
+    {% else %}
+      <span class="text-gray-300">★</span>
+    {% endif %}
+  {% endfor %}
+</div>
+              </div>
+
+              <div>
+                <p class="text-lg font-semibold text-epal-dark">
+                  Average Rating
+                </p>
+
+                <p class="text-sm text-gray-500 mt-1">
+                  Based on {{ total_reviews }} review{{ total_reviews|pluralize }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- WRITE / EDIT REVIEW -->
+          {% if has_purchased %}
+
+          <div class="bg-white rounded-2xl border border-epal-beige p-6 md:p-8 mb-12">
+
+            <h3 class="text-xl font-semibold text-epal-dark mb-2">
+              {% if existing_review %}
+                Edit Your Review
+              {% else %}
+                Write a Review
+              {% endif %}
+            </h3>
+
+            <p class="text-sm text-gray-500 mb-6">
+  {% if existing_review %}
+    You can update your rating and share any new thoughts about this product.
+  {% else %}
+    Share your experience and help other customers choose the right product.
+  {% endif %}
+</p>
+
+            <form method="POST" class="space-y-5">
+              {% csrf_token %}
+
+              <div>
+                <label class="block text-sm font-semibold text-epal-dark mb-2">
+                  Your Rating
+                </label>
+
+                {{ review_form.rating }}
+
+                {% for error in review_form.rating.errors %}
+                  <p class="text-sm text-red-600 mt-2">{{ error }}</p>
+                {% endfor %}
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-epal-dark mb-2">
+                  Your Review
+                </label>
+
+                {{ review_form.comment }}
+
+                {% for error in review_form.comment.errors %}
+                  <p class="text-sm text-red-600 mt-2">{{ error }}</p>
+                {% endfor %}
+              </div>
+
+              <button
+                type="submit"
+                class="bg-epal-brown text-white px-8 py-3 rounded-xl font-semibold hover:bg-epal-dark transition"
+              >
+                {% if existing_review %}
+                  Update Review
+                {% else %}
+                  Submit Review
+                {% endif %}
+              </button>
+
+            </form>
+
+          </div>
+
+          {% else %}
+
+          <div class="bg-white rounded-2xl border border-epal-beige p-6 mb-12">
+            <p class="text-epal-dark font-semibold mb-2">
+              Want to review this product?
+            </p>
+
+            <p class="text-sm text-gray-500">
+              Only customers who have received this product can write a review.
+            </p>
+          </div>
+
+          {% endif %}
+
+          <!-- CUSTOMER REVIEWS -->
+          <div>
+            <h3 class="text-xl font-semibold text-epal-dark mb-6">
+              Customer Reviews
+            </h3>
+
+            {% if reviews %}
+
+            <div class="space-y-5">
+              {% for review in reviews %}
+
+              <div class="bg-white rounded-2xl border border-epal-beige p-6">
+                <div
+                  class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3"
+                >
+                  <div>
+                    <p class="font-semibold text-epal-dark">
+                      {{ review.user.username }}
+                    </p>
+
+                    <span class="inline-flex items-center gap-1 text-xs font-medium text-green-700 mt-1">
+  <span>✓</span>
+  Verified Purchase
+</span>
+
+                    <p class="text-xs text-gray-400 mt-1">
+                      {{ review.created_at|date:"d M Y" }}
+                    </p>
+                  </div>
+
+                  <div class="text-yellow-500 text-lg">
+                    {% for star in "12345" %}
+                      {% if forloop.counter <= review.rating %}
+                        <span>★</span>
+                      {% else %}
+                        <span>☆</span>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+
+                <p class="text-sm text-gray-600 leading-7 mt-4">
+                  {{ review.comment }}
+                </p>
+
+                {% if review.user == request.user %}
+                <p class="text-xs text-epal-brown font-semibold mt-4">
+                  Your Review
+                </p>
+                {% endif %}
+              </div>
+
+              {% endfor %}
+            </div>
+
+            {% else %}
+
+            <div
+              class="bg-white rounded-2xl border border-epal-beige p-8 text-center"
+            >
+              <p class="text-2xl text-yellow-500 mb-3">☆☆☆☆☆</p>
+
+              <h4 class="font-semibold text-epal-dark mb-2">No Reviews Yet</h4>
+
+              <p class="text-sm text-gray-500">
+                Be the first customer to share your experience!
+              </p>
+            </div>
+
+            {% endif %}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <div class="px-3 pb-3 md:px-5 md:pb-5 mt-2">
+      {% include 'home/components/footer.html' %}
+    </div>
+  </body>
+</html>

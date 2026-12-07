@@ -1,0 +1,17 @@
+{
+  "name": "epal",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+  "build": "npx @tailwindcss/cli -i ./home/tailwind.input.css -o ./home/static/home/css/tailwind.css --minify",
+  "watch": "npx @tailwindcss/cli -i ./home/tailwind.input.css -o ./home/static/home/css/tailwind.css --watch"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

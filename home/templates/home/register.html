@@ -1,0 +1,103 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | epal</title>
+    <link rel="icon" type="image/png" href="{% static 'home/images/epal-logo.png' %}">
+
+    <link rel="stylesheet" href="{% static 'home/css/tailwind.css' %}" />
+  </head>
+
+  <body
+    class="min-h-screen bg-epal-cream flex items-center justify-center px-5 py-10"
+  >
+    <div class="w-full max-w-md">
+      <!-- Register Card -->
+      <div class="bg-white rounded-3xl shadow-xl p-8 sm:p-10">
+        <!-- Brand -->
+        <div class="text-center mb-8">
+          <a
+            href="{% url 'home' %}"
+            class="text-4xl font-bold tracking-wide text-epal-brown"
+          >
+            epal
+          </a>
+
+          <h1 class="text-2xl sm:text-3xl font-bold text-epal-dark mt-6 mb-2">
+            Create Account
+          </h1>
+
+          <p class="text-gray-500 text-sm">Join the epal handmade family</p>
+        </div>
+
+        <!-- Registration Form -->
+        <form method="POST" class="space-y-5">
+          {% csrf_token %} {% for field in form %}
+
+          <div>
+            <label class="block text-sm font-semibold text-epal-dark mb-2">
+              {{ field.label }}
+            </label>
+
+            {{ field }} {% if field.help_text %}
+            <div class="text-xs text-gray-500 mt-2 leading-5">
+              {{ field.help_text|safe }}
+            </div>
+            {% endif %} {% for error in field.errors %}
+            <small class="block text-sm text-red-600 mt-2"> {{ error }} </small>
+            {% endfor %}
+          </div>
+
+          {% endfor %}
+
+          <!-- General Errors -->
+          {% for error in form.non_field_errors %}
+          <p
+            class="bg-red-50 border border-red-200 text-red-600 text-sm rounded-xl p-3"
+          >
+            {{ error }}
+          </p>
+          {% endfor %}
+
+          <!-- Create Account Button -->
+          <button
+            type="submit"
+            class="w-full bg-epal-brown text-white font-semibold py-3 rounded-xl hover:bg-epal-dark transition duration-300 shadow-md"
+          >
+            Create Account
+          </button>
+        </form>
+
+        <!-- Login Link -->
+        <p class="text-center text-sm text-gray-600 mt-7">
+          Already have an account?
+
+          <a
+            href="{% url 'login' %}"
+            class="font-semibold text-epal-brown hover:text-epal-dark underline"
+          >
+            Login
+          </a>
+        </p>
+
+        <!-- Home Link -->
+        <div class="text-center mt-5">
+          <a
+            href="{% url 'home' %}"
+            class="text-sm text-gray-500 hover:text-epal-brown transition"
+          >
+            ← Back to Home
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer Text -->
+      <p class="text-center text-xs text-gray-500 mt-6">
+        Handmade Happiness, One Stitch at a Time.
+      </p>
+    </div>
+  </body>
+</html>

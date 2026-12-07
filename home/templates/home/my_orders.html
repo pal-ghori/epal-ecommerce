@@ -1,0 +1,131 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders | epal</title>
+    <link rel="icon" type="image/png" href="{% static 'home/images/epal-logo.png' %}">
+    <link rel="stylesheet" href="{% static 'home/css/tailwind.css' %}" />
+  </head>
+
+  <body class="bg-epal-cream min-h-screen">
+    <div class="max-w-6xl mx-auto px-5 py-12">
+      <div
+        class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4"
+      >
+        <div>
+          <h1 class="text-3xl font-bold text-epal-dark">My Orders</h1>
+          <p class="text-gray-500 mt-2">View and track your purchases.</p>
+        </div>
+
+        <a
+          href="{% url 'account' %}"
+          class="bg-epal-brown text-white px-5 py-3 rounded-xl hover:bg-epal-dark transition"
+        >
+          Back to Account
+        </a>
+      </div>
+
+      {% if orders %}
+
+      <div class="space-y-5">
+        {% for order in orders %}
+
+        <div
+          class="bg-white rounded-2xl shadow-sm p-6 border border-epal-beige"
+        >
+          <div class="flex flex-col sm:flex-row justify-between gap-4 mb-5">
+            <div>
+              <p class="text-sm text-gray-500">Order Number</p>
+              <h2 class="font-bold text-lg text-epal-dark">
+                #{{ order.order_number }}
+              </h2>
+            </div>
+
+            <div>
+              <p class="text-sm text-gray-500">Order Date</p>
+              <p class="font-medium text-gray-700">
+                {{ order.created_at|date:"d M Y" }}
+              </p>
+            </div>
+
+            <div>
+              <p class="text-sm text-gray-500">Order Status</p>
+              <span
+                class="inline-block mt-1 px-3 py-1 rounded-full bg-epal-beige text-epal-dark text-sm font-semibold"
+              >
+                {{ order.get_status_display }}
+              </span>
+            </div>
+
+            <div>
+              <p class="text-sm text-gray-500">Total Amount</p>
+              <p class="font-bold text-lg text-epal-brown">
+                ₹{{ order.total_amount }}
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-epal-beige pt-4">
+            <h3 class="font-semibold text-epal-dark mb-3">Ordered Products</h3>
+
+            {% for item in order.items.all %}
+
+            <div class="flex justify-between items-center py-2 text-sm gap-3">
+              <p class="text-gray-700">
+                {{ item.product_name }} × {{ item.quantity }}
+              </p>
+
+              <p class="font-semibold text-epal-brown whitespace-nowrap">
+                ₹{{ item.subtotal }}
+              </p>
+            </div>
+
+            {% empty %}
+
+            <p class="text-gray-500 text-sm">
+              No products added to this order.
+            </p>
+
+            {% endfor %}
+
+            <!-- VIEW ORDER DETAILS -->
+            <div class="border-t border-epal-beige pt-4 mt-4 flex justify-end">
+              <a
+                href="{% url 'order_detail' order.order_number %}"
+                class="inline-block bg-epal-brown text-white px-5 py-2.5 rounded-xl hover:bg-epal-dark transition text-sm font-semibold"
+              >
+                View Details
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {% endfor %}
+      </div>
+
+      {% else %}
+
+      <div
+        class="bg-white rounded-2xl p-12 text-center border border-epal-beige"
+      >
+        <h2 class="text-xl font-bold text-epal-dark mb-3">No Orders Yet!</h2>
+
+        <p class="text-gray-500 mb-6">
+          You haven't placed any orders yet. Your purchases will appear here.
+        </p>
+
+        <a
+          href="{% url 'shop' %}"
+          class="inline-block bg-epal-brown text-white px-6 py-3 rounded-xl hover:bg-epal-dark transition"
+        >
+          Start Shopping
+        </a>
+      </div>
+
+      {% endif %}
+    </div>
+  </body>
+</html>

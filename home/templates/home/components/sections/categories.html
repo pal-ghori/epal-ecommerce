@@ -1,0 +1,76 @@
+{% load static %}
+
+<section id="categories" class="bg-epal-cream py-20 px-6 md:px-12">
+
+    <!-- Section Heading -->
+    <div class="max-w-7xl mx-auto text-center mb-12">
+
+        <h2 class="text-3xl md:text-4xl font-bold text-epal-dark mb-4">
+            Shop By Category
+        </h2>
+
+        <p class="text-epal-brown text-base md:text-lg">
+            Explore our handmade crochet collections.
+        </p>
+
+    </div>
+
+    <!-- Categories Grid -->
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+        {% for category in categories %}
+
+            <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300">
+
+                <!-- Category Image -->
+                {% if category.image %}
+
+                    <div class="overflow-hidden aspect-square">
+
+                        <img
+                            src="{{ category.image.url }}"
+                            alt="{{ category.name }}"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        >
+
+                    </div>
+
+                {% else %}
+
+                    <div class="aspect-square bg-epal-beige flex items-center justify-center">
+                        <span class="text-epal-brown text-sm">
+                            No image available
+                        </span>
+                    </div>
+
+                {% endif %}
+
+                <!-- Category Details -->
+                <div class="p-5 text-center">
+
+                    <h3 class="text-lg md:text-xl font-semibold text-epal-dark mb-4">
+                        {{ category.name }}
+                    </h3>
+
+                    <a
+                        href="{% url 'shop' %}?category={{ category.id }}"
+                        class="inline-block bg-epal-brown text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-epal-dark transition duration-300"
+                    >
+                        View Collection
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="col-span-full text-center text-epal-brown py-10">
+                No categories available yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>

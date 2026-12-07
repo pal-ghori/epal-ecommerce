@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@source "./templates";
+
+@theme {
+  --color-epal-cream: #faf6f0;
+  --color-epal-beige: #eadbc8;
+  --color-epal-brown: #79543d;
+  --color-epal-dark: #4b3428;
+}
+
+/* HERO SLIDER FUNCTIONALITY */
+
+@layer components {
+  .slide {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ADDRESS FORM STYLING */
+
+.address-form input:not([type="checkbox"]),
+.address-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #eadbc8 !important;
+    border-radius: 12px;
+    background-color: #faf6f0;
+    color: #4b3428;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+/* HOVER */
+.address-form input:not([type="checkbox"]):hover,
+.address-form textarea:hover {
+    border-color: #b99a7d !important;
+}
+
+/* FOCUS */
+.address-form input:not([type="checkbox"]):focus,
+.address-form textarea:focus {
+    border-color: #79543d !important;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(121, 84, 61, 0.1);
+}
+
+.address-form textarea {
+    resize: vertical;
+}

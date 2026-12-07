@@ -1,0 +1,102 @@
+{% load static %}
+
+<section
+  class="hero relative w-full h-[550px] md:h-[650px] overflow-hidden bg-epal-beige"
+>
+  <!-- Slide 1 -->
+  <div
+    class="slide active absolute inset-0 bg-cover bg-center flex items-center justify-start transition-opacity duration-700"
+    style="
+      background-image: url('{% static 'home/images/slide1.jpg' %}');
+    "
+  >
+    <div
+      class="hero-content relative z-10 w-[85%] max-w-2xl mx-auto md:mx-0 md:ml-[10%] bg-white/60 backdrop-blur-[2px] rounded-xl p-6 md:p-8 text-left shadow-md"
+    >
+      <h1 class="text-4xl md:text-6xl font-bold text-epal-dark mb-5">
+        Handmade With Grace
+      </h1>
+
+      <p class="text-base md:text-lg text-epal-dark mb-7">
+        Beautiful crochet creations made just for you.
+      </p>
+
+      <a
+        href="#categories"
+        class="inline-block bg-epal-brown text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-epal-dark transition duration-300"
+      >
+        Explore Collection
+      </a>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div
+    class="slide absolute inset-0 bg-cover bg-center flex items-center justify-start transition-opacity duration-700"
+    style="
+      background-image: url('{% static 'home/images/slide2.jpg' %}');
+    "
+  >
+    <div
+      class="hero-content relative z-10 w-[85%] max-w-2xl mx-auto md:mx-0 md:ml-[10%] bg-white/60 backdrop-blur-[2px] rounded-xl p-6 md:p-8 text-left shadow-md"
+    >
+      <h1 class="text-4xl md:text-6xl font-bold text-epal-dark mb-5">
+        Little Things, Big Happiness
+      </h1>
+
+      <p class="text-base md:text-lg text-epal-dark mb-7">
+        Discover unique handmade crochet accessories.
+      </p>
+
+      <a
+        href="#categories"
+        class="inline-block bg-epal-brown text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-epal-dark transition duration-300"
+      >
+        Shop Trending
+      </a>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div
+    class="slide absolute inset-0 bg-cover bg-center flex items-center justify-start transition-opacity duration-700"
+    style="
+      background-image: url('{% static 'home/images/slide3.jpg' %}');
+    "
+  >
+    <div
+      class="hero-content relative z-10 w-[85%] max-w-2xl mx-auto md:mx-0 md:ml-[10%] bg-white/60 backdrop-blur-[2px] rounded-xl p-6 md:p-8 text-left shadow-md"
+    >
+      <h1 class="text-4xl md:text-6xl font-bold text-epal-dark mb-5">
+        Made With Little Stitch Details
+      </h1>
+
+      <p class="text-base md:text-lg text-epal-dark mb-7">
+        Find your next favourite handmade treasure.
+      </p>
+
+      <a
+        href="#categories"
+        class="inline-block bg-epal-brown text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-epal-dark transition duration-300"
+      >
+        Shop Now
+      </a>
+    </div>
+  </div>
+
+  <!-- Previous Button -->
+  <button
+    onclick="changeSlide(-1)"
+    class="absolute left-5 top-1/2 -translate-y-1/2 z-20 bg-white/80 text-epal-brown w-12 h-12 rounded-full hover:bg-white transition"
+  >
+    ❮
+  </button>
+
+  <!-- Next Button -->
+  <button
+    onclick="changeSlide(1)"
+    class="absolute right-5 top-1/2 -translate-y-1/2 z-20 bg-white/80 text-epal-brown w-12 h-12 rounded-full hover:bg-white transition"
+  >
+    ❯
+  </button>
+</section>

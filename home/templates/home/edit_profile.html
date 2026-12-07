@@ -1,0 +1,103 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Profile | epal</title>
+    <link rel="icon" type="image/png" href="{% static 'home/images/epal-logo.png' %}">
+    <link rel="stylesheet" href="{% static 'home/css/tailwind.css' %}" />
+  </head>
+
+  <body class="bg-epal-cream text-epal-dark">
+    {% include 'home/components/navbar.html' %}
+
+    <section class="py-12 px-4">
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-sm p-7 md:p-10">
+          <div class="mb-8">
+            <h1 class="text-3xl font-bold text-epal-dark">Edit Profile</h1>
+            <p class="text-gray-500 mt-2">
+              Update your personal information below.
+            </p>
+          </div>
+
+          <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="space-y-6">
+              <!-- USERNAME -->
+              <div>
+                <label class="block text-sm font-semibold mb-2">
+                  Username
+                </label>
+
+                {{ user_form.username }} {% for error in user_form.username.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ error }}</p>
+                {% endfor %}
+              </div>
+
+              <!-- EMAIL -->
+              <div>
+                <label class="block text-sm font-semibold mb-2">
+                  Email Address
+                </label>
+
+                {{ user_form.email }} {% for error in user_form.email.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ error }}</p>
+                {% endfor %}
+              </div>
+
+              <!-- PHONE NUMBER -->
+              <div>
+                <label class="block text-sm font-semibold mb-2">
+                  Phone Number
+                </label>
+
+                {{ profile_form.phone }} {% for error in profile_form.phone.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ error }}</p>
+                {% endfor %}
+              </div>
+
+              <!-- PROFILE PICTURE -->
+              <div>
+                <label class="block text-sm font-semibold mb-2">
+                  Profile Picture
+                </label>
+
+                {{ profile_form.profile_image }} {% for error in profile_form.profile_image.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ error }}</p>
+                {% endfor %}
+              </div>
+            </div>
+
+            {% if user_form.non_field_errors %}
+            <div class="text-red-600 text-sm mt-4">
+              {{ user_form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            <div class="flex flex-col sm:flex-row gap-4 mt-8">
+              <button
+                type="submit"
+                class="bg-epal-brown text-white px-7 py-3 rounded-xl hover:bg-epal-dark transition"
+              >
+                Save Changes
+              </button>
+
+              <a
+                href="{% url 'account' %}"
+                class="text-center border border-epal-beige px-7 py-3 rounded-xl hover:bg-epal-cream transition"
+              >
+                Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    {% include 'home/components/footer.html' %}
+  </body>
+</html>
